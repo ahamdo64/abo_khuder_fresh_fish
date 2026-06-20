@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -789,7 +789,7 @@
                 <div class="cart-summary">
                     <div class="cart-total">
                         <span>المجموع:</span>
-                        <span id="cartTotal">0 ر.س</span>
+                        <span id="cartTotal">0 ل.س</span>
                     </div>
                     <button class="btn btn-primary btn-block" id="checkoutBtn">إتمام الطلب</button>
                 </div>
@@ -1278,7 +1278,7 @@
                         <div class="product-info">
                             <h3 class="product-name">${item.name}</h3>
                             <p class="product-category">${categoryNames[item.category] || item.category}</p>
-                            ${item.forSale && item.price > 0 ? `<p class="product-price">${item.price.toFixed(2)} ر.س</p>` : ''}
+                            ${item.forSale && item.price > 0 ? `<p class="product-price">${item.price.toFixed(2)} ل.س</p>` : ''}
                             ${item.description ? `<p style="color: var(--gray); font-size: 0.9rem; margin-bottom: 10px;">${item.description}</p>` : ''}
                             <div class="product-actions">
                                 ${item.forSale ? `<button class="btn-cart" onclick="addToCart('${item.id}', '${item.name}', '${item.url}', ${item.price || 0})">🛒 إضافة للسلة</button>` : ''}
@@ -1388,7 +1388,7 @@
                 });
                 
                 document.getElementById('totalOrders').textContent = ordersCount;
-                document.getElementById('totalRevenue').textContent = totalRevenue.toFixed(2) + ' ر.س';
+                document.getElementById('totalRevenue').textContent = totalRevenue.toFixed(2) + ' ل.س';
                 
                 renderOrdersTable(ordersSnapshot);
                 
@@ -1418,7 +1418,7 @@
                     <div class="table-row">
                         <div><strong>${order.customer.name}</strong></div>
                         <div>${order.customer.email}<br>${order.customer.phone}</div>
-                        <div>${order.total.toFixed(2)} ر.س</div>
+                        <div>${order.total.toFixed(2)} ل.س</div>
                         <div><span class="order-status status-${order.status || 'pending'}">${order.status === 'completed' ? 'مكتمل' : order.status === 'cancelled' ? 'ملغي' : 'قيد الانتظار'}</span></div>
                     </div>
                 `;
@@ -1513,7 +1513,7 @@
             
             if (cart.length === 0) {
                 cartItems.innerHTML = '<div class="empty-state"><p>🛒 السلة فارغة - أضف منتجات من القائمة</p></div>';
-                cartTotal.textContent = '0 ر.س';
+                cartTotal.textContent = '0 ل.س';
                 return;
             }
             
@@ -1522,14 +1522,14 @@
                     <img src="${item.url}" alt="${item.name}">
                     <div class="cart-item-info">
                         <div class="cart-item-name">${item.name}</div>
-                        <div class="cart-item-price">${(item.price || 0).toFixed(2)} ر.س</div>
+                        <div class="cart-item-price">${(item.price || 0).toFixed(2)} ل.س</div>
                     </div>
                     <button class="cart-item-remove" onclick="removeFromCart('${item.id}')">🗑️ حذف</button>
                 </div>
             `).join('');
             
             const total = cart.reduce((sum, item) => sum + (item.price || 0), 0);
-            cartTotal.textContent = total.toFixed(2) + ' ر.س';
+            cartTotal.textContent = total.toFixed(2) + 'ل.س';
         }
 
         function showCheckoutForm() {
